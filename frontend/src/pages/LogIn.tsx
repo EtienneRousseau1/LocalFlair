@@ -42,7 +42,7 @@ const Login: React.FC = () => {
 
             // Send user info to backend
             try {
-                const backendResponse = await axios.post(`${process.env.REACT_APP_BACKEND_URL}/login`, {
+                const backendResponse = await axios.post(`${import.meta.env.REACT_APP_BACKEND_URL}/login`, {
                     email: userInfo.data.email,
                     name: userInfo.data.name,
                     location: "Unknown", // or prompt user for location

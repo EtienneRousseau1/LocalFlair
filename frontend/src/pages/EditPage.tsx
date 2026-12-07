@@ -29,7 +29,7 @@ const EditPage: React.FC = () => {
         const fetchArtisan = async () => {
             try {
                 console.log("userId, ", userId)
-                const response = await axios.get<{ data: Artisan }>(`${process.env.REACT_APP_BACKEND_URL}/artisans/${userId}`);
+                const response = await axios.get<{ data: Artisan }>(`${import.meta.env.REACT_APP_BACKEND_URL}/artisans/${userId}`);
                 const fetchedArtisan = response.data.data;
                 if (fetchedArtisan.id !== parseInt(userId || "0")) {
                     setError('You are not authorized to edit this profile.');
@@ -67,7 +67,7 @@ const EditPage: React.FC = () => {
         e.preventDefault();
         if (artisan) {
             try {
-                await axios.put(`${process.env.REACT_APP_BACKEND_URL}/artisans/${userId}`, artisan);
+                await axios.put(`${import.meta.env.REACT_APP_BACKEND_URL}/artisans/${userId}`, artisan);
                 alert('Profile updated successfully');
             } catch (err) {
                 console.error('Error updating profile:', err);
@@ -80,11 +80,11 @@ const EditPage: React.FC = () => {
         e.preventDefault();
         if (selectedProduct) {
             try {
-                await axios.put(`${process.env.REACT_APP_BACKEND_URL}/products/${selectedProduct.id}`, selectedProduct);
+                await axios.put(`${import.meta.env.REACT_APP_BACKEND_URL}/products/${selectedProduct.id}`, selectedProduct);
                 alert('Product updated successfully');
                 setSelectedProduct(null);
                 // Refresh artisan data to reflect changes
-                const response = await axios.get<{ data: Artisan }>(`${process.env.REACT_APP_BACKEND_URL}/artisans/${userId}`);
+                const response = await axios.get<{ data: Artisan }>(`${import.meta.env.REACT_APP_BACKEND_URL}/artisans/${userId}`);
                 setArtisan(response.data.data);
             } catch (err) {
                 console.error('Error updating product:', err);
@@ -96,11 +96,11 @@ const EditPage: React.FC = () => {
     const handleNewProductSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
-            await axios.post(`${process.env.REACT_APP_BACKEND_URL}/artisans/${artisan?.id}/products`, newProduct);
+            await axios.post(`${import.meta.env.REACT_APP_BACKEND_URL}/artisans/${artisan?.id}/products`, newProduct);
             alert('New product created successfully');
             setNewProduct({ id: 0, name: '', description: '', price: 0, artisanID: artisan?.id || 0 });
             // Refresh artisan data to reflect changes
-            const response = await axios.get<{ data: Artisan }>(`${process.env.REACT_APP_BACKEND_URL}/artisans/${userId}`);
+            const response = await axios.get<{ data: Artisan }>(`${import.meta.env.REACT_APP_BACKEND_URL}/artisans/${userId}`);
             setArtisan(response.data.data);
         } catch (err) {
             console.error('Error creating new product:', err);
@@ -114,10 +114,10 @@ const EditPage: React.FC = () => {
 
     const handleDeleteProduct = async (productId: number) => {
         try {
-            await axios.delete(`${process.env.REACT_APP_BACKEND_URL}/products/${productId}`);
+            await axios.delete(`${import.meta.env.REACT_APP_BACKEND_URL}/products/${productId}`);
             alert('Product deleted successfully');
             // Refresh artisan data to reflect changes
-            const response = await axios.get<{ data: Artisan }>(`${process.env.REACT_APP_BACKEND_URL}/artisans/${userId}`);
+            const response = await axios.get<{ data: Artisan }>(`${import.meta.env.REACT_APP_BACKEND_URL}/artisans/${userId}`);
             setArtisan(response.data.data);
         } catch (err) {
             console.error('Error deleting product:', err);
