@@ -17,7 +17,7 @@ const ArtisanPage: React.FC = () => {
                 setLoading(true);
                 setError(null);  // Reset error state before making a new request
                 console.log(`Fetching artisan data for ID: ${id}`);
-                const response = await axios.get<{ data: Artisan }>(`${process.env.REACT_APP_BACKEND_URL}/artisans/${id}`);
+                const response = await axios.get<{ data: Artisan }>(`${import.meta.env.REACT_APP_BACKEND_URL}/artisans/${id}`);
                 console.log('Response data:', response.data.data);
                 setArtisan(response.data.data);
             } catch (err) {

@@ -29,7 +29,7 @@ To run LocalFlair, you will need the following:
 
 - Docker
 - Docker Compose
-- Node.js and NPM
+- Node.js (20.19+ or 22.12+) and NPM
 
 ## Installation
 

@@ -12,7 +12,7 @@ const Marketplace: React.FC = () => {
     useEffect(() => {
         const fetchArtisans = async () => {
             try {
-                const response = await axios.get<{ data: Artisan[] }>(`${process.env.REACT_APP_BACKEND_URL}/artisans`);
+                const response = await axios.get<{ data: Artisan[] }>(`${import.meta.env.REACT_APP_BACKEND_URL}/artisans`);
                 setArtisans(response.data.data);
             } catch (err) {
                 setError('Failed to fetch artisans');
